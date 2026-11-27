@@ -120,9 +120,9 @@ for singular, plural, model in (
     ("c", "cs", O.Claim),
     ("v", "vs", O.Verb),
 ):
-    SPECIAL_COL_NAMES[singular] = lambda value, model=model: str(model(int(value)))
+    SPECIAL_COL_NAMES[singular] = lambda value, model=model: str(model(int(value)).html("link"))
     SPECIAL_COL_NAMES[plural] = lambda value, model=model: ", ".join(
-        str(model(int(part))) for part in value.split(",")
+        str(model(int(part)).html("link")) for part in value.split(",")
     )
 
 for dt_name, data_type in TYPES.items():
