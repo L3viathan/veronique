@@ -737,6 +737,8 @@ img#logo {
   transform: translateX(-6px);
 }
 
-.claims-sv {
-  text-align: right;
+@media (aspect-ratio >= 1) {
+  .claims-sv {
+    text-align: right;
+  }
 }
