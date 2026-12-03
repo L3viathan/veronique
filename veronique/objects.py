@@ -4,7 +4,6 @@ import re
 from collections import Counter
 from datetime import date, datetime, timedelta
 from functools import cache, cached_property
-from html import escape
 from itertools import combinations, count
 from urllib.parse import quote_plus
 
@@ -1009,7 +1008,7 @@ class Claim(Model):
         valid, remarks = self._get_remarks(data)
         if fmt == "label":
             if self.is_entity and not context.user.redact:
-                return H(escape(self.object.value))
+                return H(self.object.value)
             else:
                 return H(f"Claim #{self.id}")
         elif not fmt or fmt in ("nested", "link"):
@@ -1017,7 +1016,7 @@ class Claim(Model):
                 return H.a(
                     self.html("classification-marker"),
                     self.html("avatarsmall"),
-                    escape(self.object.value),
+                    self.object.value,
                     data_tooltip=remarks or None,
                     cls=["claim-link", "invalid" if not valid else None],
                     href=self.url(),
@@ -1054,7 +1053,7 @@ class Claim(Model):
             if self.is_entity and not context.user.redact:
                 return H.span(
                     self.html("avatarsmall"),
-                    escape(self.object.value),
+                    self.object.value,
                     contenteditable="false",
                     data_claim_ref=str(self.id),
                     cls="input-widget-ref",
@@ -1078,16 +1077,16 @@ class Claim(Model):
                 new_cat = None
             if IS_A in data:
                 return H(
-                    "&lt;",
+                    "<",
                     *join(",", (H.span(c.html("handle"), c.object.html()) for c in data[IS_A])),
                     new_cat,
-                    "&gt;",
+                    ">",
                 )
             else:
                 return H(
-                    "&lt;",
+                    "<",
                     new_cat,
-                    "&gt;",
+                    ">",
                 )
         elif fmt == "latlon":
             if LATLON in data:
@@ -1180,7 +1179,7 @@ class Claim(Model):
             if context.user.redact:
                 text = "..."
             else:
-                text = escape(self.object.value)
+                text = self.object.value
             return H.tr(
                 H.td(
                     self.owner.html(),

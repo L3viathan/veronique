@@ -7,7 +7,7 @@ from veronique import db
 from veronique.components import action_button, header, pagination
 from veronique.context import context
 from veronique.data_types import TYPES
-from veronique.html import H
+from veronique.html import H, join
 from veronique.map import map_widget
 from veronique.network import network_widget
 from veronique.settings import settings as S
@@ -120,9 +120,13 @@ for singular, plural, model in (
     ("c", "cs", O.Claim),
     ("v", "vs", O.Verb),
 ):
-    SPECIAL_COL_NAMES[singular] = lambda value, model=model: str(model(int(value)).html("link"))
-    SPECIAL_COL_NAMES[plural] = lambda value, model=model: ", ".join(
-        str(model(int(part)).html("link")) for part in value.split(",")
+    SPECIAL_COL_NAMES[singular] = lambda value, model=model: model(int(value)).html("link")
+    SPECIAL_COL_NAMES[plural] = lambda value, model=model: H(
+        *join(
+            ", ", (
+                model(int(part)).html("link") for part in value.split(",")
+            )
+        )
     )
 
 for dt_name, data_type in TYPES.items():
@@ -239,7 +243,7 @@ async def view_query(request, query_id: int):
         header(
             H(
                 H.a("Queries", href="/queries"),
-                " &gt; ",
+                " > ",
                 query.html("label"),
             ),
             hamburger_menu=query.hamburger_items(),

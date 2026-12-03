@@ -2,6 +2,11 @@ import html
 from functools import partial
 
 
+class Raw:
+    def __init__(self, content):
+        self.content = content
+
+
 class Tag:
     def __init__(self, tag, *children, **attributes):
         self.tag = tag
@@ -43,8 +48,10 @@ class Tag:
                 continue
             elif isinstance(child, Tag):
                 yield from child.serialize()
+            elif isinstance(child, Raw):
+                yield child.content
             else:
-                yield child  # strings
+                yield html.escape(child)  # strings
         if self.children and self.tag is not None:
             yield f"</{self.tag}>"
 

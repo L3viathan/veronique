@@ -2,7 +2,7 @@ import random
 from collections import Counter, defaultdict
 from itertools import cycle
 
-from veronique.html import H
+from veronique.html import H, Raw
 
 
 def network_widget(
@@ -86,5 +86,5 @@ def network_widget(
     return H(
         H.button("\N{BLACK SQUARE}\ufe0e", id="playpause", onclick="handlePlayPause()", style="position: fixed; z-index: 2;") if not freeze_after else None,
         H.div("", id="cy"),
-        H.script(*script),
+        H.script(Raw("".join(script))),
     )

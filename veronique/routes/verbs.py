@@ -136,12 +136,12 @@ async def view_verb(request, verb_id: int):
         if i == S.page_size:
             more_results = True
         else:
-            claims.append(H.span(str(claim), cls="row"))
+            claims.append(H.span(claim.html(), cls="row"))
     return verb.label, H.article(
         header(
             H(
                 H.a("Verbs", href="/verbs"),
-                " &gt; ",
+                " > ",
                 verb.html("label"),
             ),
             hamburger_menu=verb.hamburger_items(),

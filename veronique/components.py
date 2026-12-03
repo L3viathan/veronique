@@ -128,14 +128,14 @@ def pagination(url, page_no, *, more_results=True, allow_negative=False):
         url_template = f"{url}{q}page={{}}"
     return H.footer(
         H.a(
-            "&lt;",
+            "<",
             role="button",
             cls="prev",
             href=url_template.format(page_no - 1),
             disabled=page_no==1 and not allow_negative,
         ),
         H.a(
-            "&gt;",
+            ">",
             role="button",
             cls="next",
             href=url_template.format(page_no + 1),

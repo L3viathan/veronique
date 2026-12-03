@@ -7,7 +7,6 @@ import unicodedata
 from datetime import date as dt_date
 from datetime import timedelta
 from functools import partial
-from html import escape
 from itertools import combinations, count
 from pathlib import Path
 from random import randint
@@ -23,7 +22,7 @@ from nh3 import clean as clean_html
 from veronique.autocomplete import Tags, widget
 from veronique.constants import COORDS, DATE_REF, INPUT_WIDGET_REF, TEXT_REF
 from veronique.context import context
-from veronique.html import H, join
+from veronique.html import H, Raw, join
 from veronique.nomnidate import NonOmniscientDate
 from veronique.settings import settings as S
 from veronique.utils import D, fragment
@@ -86,7 +85,7 @@ class DataType:
         return None
 
     def __str__(self):
-        return f"<em>{self.name}</em>"
+        return self.name
 
     @property
     def name(self):
@@ -270,11 +269,11 @@ class string(DataType):
     def display_html(self, value, **_):
         if context.user.redact:
             return H.span('"..."', cls="type-string")
-        return H.span(escape(value), cls="type-string")
+        return H.span(value, cls="type-string")
 
     def input_html(self, value=None, **_):
         if value:
-            value = {"value": escape(value.value)}
+            value = {"value": value.value}
         else:
             value = {}
         return H.input(type="text", name="value", **value)
@@ -290,12 +289,12 @@ class source(string):
         variant, value = value[0], value[1:]
         if variant == "T":
             return H.span(
-                f'"{escape(value)}"',
+                f'"{value}"',
                 cls="type-source type-source-text",
             )
         if variant == "U":
             return H.span(
-                H.a(escape(value), href=escape(value)),
+                H.a(value, href=value),
                 cls="type-source type-source-url",
             )
         if variant == "E":
@@ -308,11 +307,11 @@ class source(string):
     def _input_for_variant(self, variant, value):
         if variant == "T":
             if value:
-                return H.input(type="text", name="value", value=escape(value))
+                return H.input(type="text", name="value", value=value)
             return H.input(type="text", name="value")
         elif variant == "U":
             if value:
-                return H.input(type="url", name="value", value=escape(value))
+                return H.input(type="url", name="value", value=value)
             return H.input(type="url", name="value")
         elif variant == "E":
             return widget(Tags(""))
@@ -396,7 +395,7 @@ class color(DataType):
 
     def input_html(self, value=None, **_):
         if value:
-            value = {"value": escape(value.value)}
+            value = {"value": value.value}
         else:
             value = {}
         return H.input(type="color", name="value", **value)
@@ -664,7 +663,7 @@ class location(DataType):
         if context.user.redact:
             value = "Point Nemo"
         return H.span(
-            *join(H.br(), escape(value).split("\n")),
+            *join(H.br(), value.split("\n")),
             " ",
             H.a(
                 "\N{EARTH GLOBE EUROPE-AFRICA}",
@@ -714,7 +713,7 @@ class text(DataType):
         value = re.sub(TEXT_REF, self._sub, value)
         value = re.sub(DATE_REF, partial(self._sub, fmt="date"), value)
         return H.span(
-            value,
+            Raw(value),
             cls="type-text",
         )
 
@@ -774,15 +773,15 @@ class email(DataType):
             )
         return H.span(
             H.a(
-                escape(value),
-                href=f"mailto:{escape(value)}",
+                value,
+                href=f"mailto:{value}",
             ),
             cls="type-email",
         )
 
     def input_html(self, value=None, **_):
         if value:
-            value = escape(value.value)
+            value = value.value
         else:
             value = {}
         return H.input(type="email", name="value", **value)
@@ -794,8 +793,8 @@ class website(DataType):
             value = "https://example.com"
         return H.span(
             H.a(
-                escape(value),
-                href=escape(value),
+                value,
+                href=value,
             ),
             cls="type-website",
         )
@@ -917,19 +916,16 @@ class social(DataType):
     def display_html(self, value, prop=None, **_):
         if context.user.redact:
             value = "someone"
-        user = escape(value)
         if prop is not None:
-            value = prop.extra.format(user)
-        else:
-            value = user
+            value = prop.extra.format(value)
         if value.startswith("http"):
-            value = H.a(user, href=value)
+            value = H.a(value, href=value)
         return H.span(value, cls="type-social")
 
     def input_html(self, verb_id, value=None, **_):
         import veronique.objects as O
         if value:
-            value = {"value": escape(value.value)}
+            value = {"value": value.value}
         else:
             value = {}
         before, _, after  = O.Verb(verb_id).extra.partition("{}")
@@ -1155,7 +1151,7 @@ class daterange(DataType):
 
 class choice(DataType):
     def display_html(self, value, **_):
-        return H.span(escape(value), cls="type-choice")
+        return H.span(value, cls="type-choice")
 
     def next_step(self, args):
         return H(
@@ -1212,7 +1208,7 @@ class choice(DataType):
 
 class choices(choice):
     def display_html(self, value, **_):
-        return join(", ", (H.span(escape(choice), cls="type-choice") for choice in value))
+        return join(", ", (H.span(choice, cls="type-choice") for choice in value))
 
     def input_html(self, verb_id, value=None, **_):
         import veronique.objects as O

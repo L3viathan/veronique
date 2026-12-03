@@ -93,7 +93,13 @@ async def new_claim_form(request, claim_ids: list[int], direction: str):
         H.select(
             H.option("--Verb--", selected=True, disabled=True),
             *(
-                H.option(f"{verb.label} ({verb.data_type})", value=str(verb.id))
+                H.option(
+                    verb.label,
+                    " (",
+                    H.em(str(verb.data_type)),
+                    ")",
+                    value=str(verb.id),
+                )
                 for verb in verbs
                 if verb.id >= 0 and verb.data_type is not TYPES["inferred"]
             ),

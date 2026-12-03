@@ -1,9 +1,9 @@
-from veronique.html import H
+from veronique.html import H, Raw
 
 
 def TEMPLATE(title, news, gotos, user, content, errors):
     return H(
-        "<!DOCTYPE html>",
+        Raw("<!DOCTYPE html>"),
         H.html(
             H.head(
                 H.script("", src="/static/htmx.js"),
@@ -19,7 +19,7 @@ def TEMPLATE(title, news, gotos, user, content, errors):
                 H.script("", src="/static/graphology-library.min.js"),
                 H.script("", src="/static/prism.js"),
                 H.script("", src="/static/leaflet.js"),
-                H.script("""
+                H.script(Raw("""
                     function update(text) {
                       let result_element = document.querySelector("#highlighting-content");
                       // Handle final newlines (see https://css-tricks.com/creating-an-editable-textarea-that-supports-syntax-highlighted-code/)
@@ -37,7 +37,7 @@ def TEMPLATE(title, news, gotos, user, content, errors):
                       result_element.scrollTop = element.scrollTop;
                       result_element.scrollLeft = element.scrollLeft;
                     }
-                """),
+                """)),
             ),
             H.body(
                 H.header(
@@ -94,7 +94,7 @@ def TEMPLATE(title, news, gotos, user, content, errors):
 
 def LOGIN(then):
     return H(
-        "<!DOCTYPE html>",
+        Raw("<!DOCTYPE html>"),
         H.html(
             H.head(
                 H.script("", src="/static/htmx.js"),
