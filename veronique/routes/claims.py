@@ -35,7 +35,7 @@ async def new_entity_form(request):
             conn_verb = O.Verb(int(conn_verb_id))
             conn_claim = O.Claim(int(conn_claim_id))
             connect_info = H(
-                H.p(f"After creation, an {conn_dir} {conn_verb.html('link')} link will be made to {conn_claim}."),
+                H.p(f"After creation, an {conn_dir}", conn_verb.html('link'), " link will be made to ", conn_claim.html(), "."),
                 H.input(type="hidden", name="connect", value=connect),
             )
     name = args.get("name", "")
@@ -215,7 +215,7 @@ async def reverb_claim_form(request, claim_id: int):
     require(context.user.is_admin or claim.owner.id == context.user.id)
     verbs = O.Verb.all(page_size=9999)
     verbs = [
-        H.option(v.html(), f" ({v.data_type})", value=str(v.id), selected=v.id==claim.verb.id)
+        H.option(v.html("label"), f" ({v.data_type})", value=str(v.id), selected=v.id==claim.verb.id)
         for v in verbs
         if v.id >= 0 and claim.verb.can_turn_into(v) and context.user.can("write", "verb", v.id)
     ]
