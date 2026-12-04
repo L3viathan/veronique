@@ -444,7 +444,7 @@ async def view_claim(request, claim_id: int):
         H.hr(),
         H(
             H.h3("Mentions"),
-            *(H.span(str(c), cls="row") for c in incoming_mentions)
+            *(H.span(c.html(), cls="row") for c in incoming_mentions)
         ) if incoming_mentions else None,
         H.footer(
             H(
