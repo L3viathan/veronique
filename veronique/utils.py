@@ -103,7 +103,7 @@ def page(fn):
             title = S.app_name
         else:
             title, ret = ret
-            title = f"{title} — {S.app_name}"
+            title = H(title, " — ", S.app_name)
 
         gotos = []
         for page_name, path, restricted in [
