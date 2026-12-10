@@ -2,7 +2,6 @@ import re
 from datetime import datetime
 
 from sanic import Sanic, file, redirect
-from sanic import html as sanic_html  # Why the fuck is this needed?
 
 import veronique.objects as O
 from veronique import security

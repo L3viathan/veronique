@@ -11,7 +11,7 @@ from veronique.components import header, pagination
 from veronique.context import context
 from veronique.data_types import TYPES
 from veronique.db import COMMENT, ROOT
-from veronique.html import H
+from veronique.html import H, join
 from veronique.settings import settings as S
 from veronique.utils import _notice, cache_pls_headers, page
 
@@ -163,7 +163,7 @@ async def about(request):
             H.tr(
                 H.td("Categories"),
                 H.td(
-                    ', '.join(f"{O.Claim(category)} ({count})" for category, count in stats["categories"].items()),
+                    *join(", ", (H(O.Claim(category).html(), f" ({count})") for category, count in stats["categories"].items())),
                 ),
             ),
             H.tr(
