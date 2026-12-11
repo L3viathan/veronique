@@ -1,7 +1,8 @@
 import re
 from datetime import datetime
 
-from sanic import Sanic, file, html as sanic_html, redirect
+from sanic import Sanic, file, redirect
+from sanic import html as sanic_html
 
 import veronique.objects as O
 from veronique import security
