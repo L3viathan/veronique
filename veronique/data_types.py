@@ -735,10 +735,10 @@ class text(DataType):
         value = value.strip()
         value = re.sub(TEXT_REF, partial(self._sub, fmt="input-widget-ref"), value)
         if value.endswith(">"):
-            value = f"{value}&nbsp;"
+            value = f"{value}\N{ZERO WIDTH SPACE}"
         return H(
             H.div(
-                value,
+                Raw(value),
                 cls="input-text",
                 onkeyup="document.getElementsByName('value')[0].innerHTML = this.innerHTML",
                 onchange="document.getElementsByName('value')[0].innerHTML = this.innerHTML",

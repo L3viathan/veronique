@@ -108,7 +108,7 @@ def accept(hit, tags):
     else:
         claim = O.Claim(int(hit))
     if input_ref:
-        return H(claim.html("input-widget-ref"), "&nbsp;")
+        return H(claim.html("input-widget-ref"), "\N{ZERO WIDTH SPACE}")
     return H(
         H.span(claim.html(), cls="ac-result"),
         H.input(type="hidden", name=input_field, value=str(hit)),
