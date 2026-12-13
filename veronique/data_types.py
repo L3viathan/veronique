@@ -495,11 +495,16 @@ class date(DataType):
             value = "unknown"
         else:
             value = value.removeprefix("????-").removesuffix("-??-??")
+        if "?" not in value:
+            weekday = f"{dt_date.fromisoformat(value):%A}"
+        else:
+            weekday = None
         return H.span(
             "\N{SPIRAL CALENDAR PAD}\ufe0f",
             H.a(
                 value,
                 href=f'/types/date/{raw_value.replace("?", "%3F")}',
+                title=weekday,
             ),
             astro,
             " ",
