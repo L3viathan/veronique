@@ -300,7 +300,7 @@ async def list_labelled_claims(request):
         if i == S.page_size:
             more_results = True
         else:
-            claims.append(H.span(str(claim), cls="row"))
+            claims.append(H.span(claim.html(), cls="row"))
     return "Claims", H.article(
         *claims,
         pagination(
