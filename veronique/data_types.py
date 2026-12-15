@@ -491,14 +491,14 @@ class date(DataType):
                 raise RuntimeError("Unexpected date")
         fmt_flags = "a" if "a" in (prop.extra or "") else ""
         raw_value = value
-        if value == "????-??-??":
-            value = "unknown"
-        else:
-            value = value.removeprefix("????-").removesuffix("-??-??")
         if "?" not in value:
             weekday = f"{dt_date.fromisoformat(value):%A}"
         else:
             weekday = None
+        if value == "????-??-??":
+            value = "unknown"
+        else:
+            value = value.removeprefix("????-").removesuffix("-??-??")
         return H.span(
             "\N{SPIRAL CALENDAR PAD}\ufe0f",
             H.a(
