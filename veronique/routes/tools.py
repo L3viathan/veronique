@@ -8,7 +8,7 @@ import veronique.objects as O
 from veronique.autocomplete import Tags, widget
 from veronique.components import header
 from veronique.context import context
-from veronique.html import H
+from veronique.html import H, join
 from veronique.network import network_widget
 from veronique.utils import admin_only, page
 
@@ -125,7 +125,7 @@ async def start_bulk_claim(request):
     return "New bulk claim", H.article(
         header(
             "New bulk claim",
-            subtitle=' '.join(f"{claim}" for claim in claims),
+            subtitle=H(*join(' ', (claim.html() for claim in claims))),
         ),
         H.table(
             H.tr(

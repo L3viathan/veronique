@@ -42,7 +42,10 @@ async def claims_with_value(request, data_type: str, value: str):
             claims.append(H.span(str(claim), cls="row"))
     return "Claims", H.article(
         header(
-            f"Claims of {data_type} {TYPES[data_type].display_html(value)}",
+            H(
+                f"Claims of {data_type} ",
+                TYPES[data_type].display_html(value),
+            ),
             subtitle=TYPES[data_type].value_query_extra(value) if hasattr(TYPES[data_type], "value_query_extra") else None,
         ),
         *claims,
