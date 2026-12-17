@@ -54,3 +54,4 @@ COORDS = re.compile(r"^-?\d+(.\d+)?, ?-?\d+(.\d+)?$")
 
 # TODO: make this configurable?
 CLASSIFICATION_LEVELS = ["◌ Unclassified", "◍ Confidential", "◎ Secret", "◉ Top Secret"]
+DEFAULT_CLASSIFICATION_REDACT_LEVEL = 0

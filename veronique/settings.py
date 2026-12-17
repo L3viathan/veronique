@@ -5,6 +5,7 @@ import typing
 from veronique import db
 from veronique.constants import (
     DEFAULT_APP_NAME,
+    DEFAULT_CLASSIFICATION_REDACT_LEVEL,
     DEFAULT_PAGE_SIZE,
     DEFAULT_PHONE_REGION,
     DEFAULT_SOURCE_TYPE,
@@ -115,6 +116,7 @@ class Settings:
     map_tile_attribution_link: str = Setting(MAP_TILES_DEFAULT_ATTRIBUTION_LINK)
     location_link_template: str = Setting(LOCATION_DEFAULT_LINK_TEMPLATE)
     default_source_type: str = Setting(DEFAULT_SOURCE_TYPE)
+    redact_classification_level: int = Setting(DEFAULT_CLASSIFICATION_REDACT_LEVEL)
 
 
 settings = Settings()

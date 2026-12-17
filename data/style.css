@@ -641,7 +641,7 @@ img#logo {
   position: absolute;
 }
 
-.vo:has(.classification-marker), .sv:has(.classification-marker), .svo:has(.classification-marker), .claim-link:has(.classification-marker) {
+.vo:has(.classification-redact), .sv:has(.classification-redact), .svo:has(.classification-redact), .claim-link:has(.classification-redact) {
   filter: brightness(0);
 
   &:hover{

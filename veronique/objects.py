@@ -1145,7 +1145,11 @@ class Claim(Model):
             return H.span(
                 "",
                 data_tooltip=CLASSIFICATION_LEVELS[self.classification],
-                cls=f"classification-marker classification-{self.classification}",
+                cls=[
+                    "classification-marker",
+                    f"classification-{self.classification}",
+                    "classification-redact" if self.classification > S.redact_classification_level else None,
+                ],
             )
         elif fmt == "classification-ribbon":
             if self.classification <= 0:

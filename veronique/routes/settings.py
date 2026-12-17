@@ -3,6 +3,7 @@ from base64 import b64encode
 from sanic import Blueprint, redirect
 
 from veronique.components import header
+from veronique.constants import CLASSIFICATION_LEVELS
 from veronique.context import context
 from veronique.html import H
 from veronique.security import sign
@@ -140,6 +141,18 @@ async def settings_form(request):
                     H.option("Website", value="U", selected=S.default_source_type=="U"),
                     H.option("Entity", value="E", selected=S.default_source_type=="E"),
                 ),
+                name="default_source_type",
+            ),
+            H.h4("Classification"),
+            H.label(
+                "Redact claims above this level",
+                H.select(
+                    *(
+                        H.option(level, value=str(i), selected=S.redact_classification_level == i)
+                        for i, level in enumerate(CLASSIFICATION_LEVELS)
+                    ),
+                    name="redact_classification_level",
+                ),
             ),
             H.fieldset(
                 H.a("Rebuild search index", href="#", role="button", hx_swap="outerMorph", hx_post="/search/rebuild"),
@@ -161,6 +174,7 @@ async def save_settings(request):
     S.index_type = form.get("index_type")
     S.index_recent_events_mod = form.get("index_recent_events_mod")
     S.default_source_type = form.get("default_source_type")
+    S.redact_classification_level = form.get("redact_classification_level")
     if context.user.is_admin:
         S.app_name = form.get("app_name")
         S.search_k_1 = form.get("search_k_1")
