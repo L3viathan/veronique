@@ -39,7 +39,7 @@ async def claims_with_value(request, data_type: str, value: str):
         if i == S.page_size:
             more_results = True
         else:
-            claims.append(H.span(str(claim), cls="row"))
+            claims.append(H.span(claim.html(), cls="row"))
     return "Claims", H.article(
         header(
             H(
