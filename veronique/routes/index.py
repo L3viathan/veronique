@@ -76,7 +76,7 @@ def _newest_claims(request, only_entities=True):
         if i == S.page_size:
             more_results = True
         else:
-            claims.append(H.span(claim, cls="row"))
+            claims.append(H.span(claim.html(), cls="row"))
     return H.article(
         header("Newest claims", center=True),
         *claims,

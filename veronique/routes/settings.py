@@ -66,8 +66,8 @@ async def settings_form(request):
                 ),
                 H.option(
                     "Newest claims",
-                    value="newst_claims",
-                    selected=S.index_type=="newst_claims",
+                    value="newest_claims",
+                    selected=S.index_type=="newest_claims",
                 ),
                 name="index_type",
             ),
