@@ -281,7 +281,7 @@ async def view_user(request, user_id: int):
             continue
     return user.name, H.article(
         header(
-            H(H.a("Users", href="/users"), " &gt; ", user.html("plain")),
+            H(H.a("Users", href="/users"), " > ", user.html("plain")),
             hamburger_menu=user.hamburger_items(),
         ),
         H.table(
